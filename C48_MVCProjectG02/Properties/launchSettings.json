@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "SQL Server": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5118",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    },
+    "SQLite": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5118",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "Provider": "SQLite" }
+    }
+  }
+}

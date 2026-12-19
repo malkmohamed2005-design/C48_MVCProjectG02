@@ -1,0 +1,32 @@
+// Part 01 — examples shown on the slides, independent of the Plans controller.
+// The Members examples assume the Members table from the full gym project.
+
+// IQueryable — filter in SQL
+_context.Members
+    .Where(m => m.Gender == Gender.Female)
+    .ToList();
+
+// IEnumerable — filter in memory
+_context.Members.AsEnumerable()
+    .Where(m => m.Gender == Gender.Female)
+    .ToList();
+
+// Deferred execution
+_context.Plans
+    .Where(p => p.IsActive)
+    .OrderBy(p => p.Price)
+    .ToList();
+
+// Materializing before filtering
+{
+    var all = _context.Members.ToList();
+    var page = all.Where(m => m.Address.City == "Giza").Take(10);
+}
+
+// Filtering and limiting before materializing
+{
+    var page = _context.Members
+        .Where(m => m.Address.City == "Giza")
+        .Take(10)
+        .ToList();
+}
